@@ -1,0 +1,6 @@
+{
+  "name": "AegisHR — AI HR Operations Platform",
+  "description": "Enterprise AI HR operations, workforce analytics, RAG policy assistant, and network security center.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

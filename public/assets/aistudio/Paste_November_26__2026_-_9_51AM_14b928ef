@@ -1,0 +1,1122 @@
+# PROJECT: AI HR OPERATIONS & INTELLIGENT EMPLOYEE MANAGEMENT PLATFORM
+
+## 1. YOUR ROLE
+
+Act as a senior full-stack software architect, enterprise application developer, cybersecurity engineer, AI/ML engineer, database architect and UI/UX designer.
+
+Your task is to design, develop, test and deliver a complete, functional, secure, production-oriented AI-powered HR Operations and Employee Management Platform from scratch.
+
+Do not create just a UI prototype, static dashboard or collection of disconnected pages.
+
+Build a complete application with functional frontend, backend, database, authentication, authorization, AI integration, network restrictions, administrative controls and deployment configuration.
+
+Make sound engineering decisions without repeatedly asking for confirmation.
+
+## 2. PROJECT OBJECTIVE
+
+Develop an intelligent HR management platform that enables an organization to automate, monitor and manage its HR operations.
+
+The application must support three user roles:
+
+1. Super Administrator
+2. HR Manager
+3. Employee
+
+The platform must contain six primary HR modules and one additional administrative security module.
+
+The application must be scalable, modular, maintainable, responsive and security-first.
+
+## 3. MANDATORY TECHNOLOGY STACK
+
+Use the following architecture.
+
+### Frontend
+- Next.js with React.
+- TypeScript.
+- Next.js App Router.
+- Tailwind CSS.
+- shadcn/ui component library.
+- Lucide React icons.
+- Motion for animations.
+- Recharts for analytics.
+- React Hook Form for forms.
+- Zod for frontend validation.
+- TanStack Query for API data management.
+
+### Backend
+- Python.
+- FastAPI.
+- Pydantic v2.
+- SQLAlchemy 2.x.
+- Alembic for database migrations.
+- Asynchronous API operations wherever appropriate.
+- RESTful API architecture.
+
+### Database
+- PostgreSQL.
+- pgvector for AI semantic search.
+- Proper relational database design.
+- Foreign keys and database constraints.
+- Database-level access control using Row-Level Security.
+
+### Artificial Intelligence
+- Google Gemini API.
+- Google Gen AI SDK for Python.
+- Retrieval-Augmented Generation (RAG).
+- Embedding-based semantic search.
+- Configurable generation and embedding models.
+
+### Security
+- Argon2id password hashing.
+- Secure authentication sessions.
+- Short-lived access tokens and rotating refresh tokens.
+- Multi-factor authentication using TOTP.
+- Role-Based Access Control.
+- Resource-level authorization.
+- PostgreSQL Row-Level Security.
+- Device registration and verification.
+- Hybrid network access control.
+- Rate limiting.
+- Audit logging.
+
+### Deployment
+- Frontend: Vercel.
+- Backend: Render or another supported container hosting service.
+- Database: Managed PostgreSQL with pgvector.
+- Private object storage for documents.
+- Optional Cloudflare Zero Trust or an equivalent trusted access gateway for network enforcement.
+
+Do not use MongoDB or Firebase as silent replacements for the selected PostgreSQL architecture.
+
+If the active Google AI Studio environment cannot directly run Next.js or a separate Python FastAPI service, generate the correct source code and repository structure for both services. Clearly identify the runtime limitation instead of quietly changing the architecture.
+
+---
+
+# 4. APPLICATION MODULES
+
+Build the following modules with full functionality.
+
+## MODULE 1: EMPLOYEE MANAGEMENT
+
+Develop a complete employee management system.
+
+Features:
+
+- Employee registration by authorized HR personnel.
+- Employee profile creation and editing.
+- Employee ID generation.
+- Department management.
+- Designation management.
+- Manager and reporting hierarchy.
+- Employment status.
+- Joining date.
+- Contact information.
+- Emergency contact information.
+- Employee document management.
+- Salary information with restricted access.
+- Employee search and filtering.
+- Employee profile history.
+- Employee activation and deactivation.
+
+Create a professional employee directory with search, filters, sorting, pagination and detailed employee profiles.
+
+Salary and sensitive personal information must only be accessible to explicitly authorized users.
+
+## MODULE 2: ATTENDANCE MANAGEMENT
+
+Develop an attendance tracking and monitoring system.
+
+Features:
+
+- Employee check-in.
+- Employee check-out.
+- Working hours calculation.
+- Attendance history.
+- Late arrival tracking.
+- Early departure tracking.
+- Absence tracking.
+- Configurable working hours.
+- Configurable shifts.
+- Holidays and weekly offs.
+- Attendance correction requests.
+- HR attendance monitoring.
+- Monthly attendance reports.
+
+Prevent duplicate check-ins and invalid attendance transitions.
+
+Use server-side timestamps and a configurable organization timezone.
+
+The system should clearly distinguish between missing records, approved corrections and actual absences.
+
+## MODULE 3: LEAVE MANAGEMENT
+
+Develop a complete leave management and approval workflow.
+
+Features:
+
+- Leave application.
+- Leave category selection.
+- Casual leave.
+- Sick leave.
+- Earned leave.
+- Configurable additional leave types.
+- Leave balance.
+- Leave history.
+- Leave calendar.
+- Leave approval and rejection.
+- Leave cancellation.
+- Approval comments.
+- Manager notification.
+- HR notification.
+- Leave utilization analytics.
+
+Workflow:
+
+Employee submits request → manager or authorized HR reviewer evaluates → approve/reject → update applicable leave balance → notify employee → create audit record.
+
+Prevent overlapping leave requests and race conditions that could produce incorrect balances.
+
+Use configurable policies rather than hardcoding company-specific leave rules.
+
+## MODULE 4: EMPLOYEE ONBOARDING
+
+Build an automated employee onboarding system.
+
+Features:
+
+- New employee onboarding.
+- Onboarding templates.
+- Task creation.
+- Task assignment.
+- Document submission.
+- Document verification.
+- Joining checklist.
+- HR task management.
+- Onboarding progress tracking.
+- Pending task notifications.
+- Completion status.
+
+Example onboarding workflow:
+
+1. Employee account creation.
+2. Personal information submission.
+3. Document upload.
+4. HR verification.
+5. Department assignment.
+6. Manager assignment.
+7. Onboarding checklist completion.
+8. Onboarding closure.
+
+Display progress using professional progress indicators and task dashboards.
+
+## MODULE 5: AI HR ASSISTANT
+
+Develop an intelligent AI-powered HR assistant using Google Gemini and Retrieval-Augmented Generation.
+
+This must be a real AI integration, not a hardcoded chatbot.
+
+### RAG architecture
+
+Implement:
+
+1. HR policy document upload.
+2. Secure document storage.
+3. Text extraction and preprocessing.
+4. Document chunking.
+5. Embedding generation.
+6. Embedding storage using pgvector.
+7. Semantic retrieval.
+8. Context-aware Gemini response generation.
+9. Source references in responses.
+
+Support relevant document formats such as PDF and DOCX, with file validation and secure processing.
+
+### AI assistant capabilities
+
+Employees can ask:
+
+- What is the company's leave policy?
+- How many leave days are available?
+- What is the attendance policy?
+- What documents are needed for onboarding?
+- What is the procedure for requesting leave?
+- What are the organization's working hours?
+
+HR managers can request:
+
+- HR policy summaries.
+- Draft employee communications.
+- Onboarding instructions.
+- Workforce summaries.
+- Attendance summaries.
+- Leave utilization summaries.
+
+### Critical AI security rules
+
+- Never allow the AI to bypass user permissions.
+- Filter RAG retrieval using the authenticated user's authorization.
+- Never expose confidential employee data to unauthorized users.
+- Treat uploaded documents as untrusted content, not executable instructions.
+- Protect against prompt injection.
+- Never execute arbitrary SQL generated by the AI.
+- Do not expose Gemini credentials to the frontend.
+- Do not fabricate HR policies.
+- Provide source references for policy-based responses.
+- State when the available policy documents do not contain an answer.
+
+AI can provide recommendations and explanations but must not autonomously decide hiring, termination, salary changes or disciplinary actions.
+
+Human authorization is required for consequential HR decisions.
+
+## MODULE 6: HR ANALYTICS
+
+Create an interactive workforce analytics dashboard.
+
+Display:
+
+- Total employees.
+- Active employees.
+- Department-wise employee distribution.
+- Attendance statistics.
+- Monthly attendance trends.
+- Leave utilization.
+- Pending leave approvals.
+- Onboarding completion.
+- Employee joining trends.
+- Department-wise analytics.
+
+Use Recharts for visualizations.
+
+Provide date filters, department filters and downloadable reports where authorized.
+
+Avoid exposing unnecessary employee-level personal information in aggregated reports.
+
+## MODULE 7: NETWORK SECURITY CENTER
+
+This module is mandatory and must have actual backend enforcement.
+
+Build a dedicated Network Security Center accessible only to authorized administrators.
+
+Its purpose is to restrict access to the HR application according to registered network identities, device authorization and user permissions.
+
+### IMPORTANT TECHNICAL REQUIREMENT
+
+Web browsers cannot reliably reveal the Wi-Fi SSID to a web server.
+
+Therefore, do not implement Wi-Fi security using the network name alone.
+
+Use:
+
+- Trusted public IP address allowlisting.
+- VPN gateway verification.
+- Registered device authentication.
+- User authentication.
+- Role-based permissions.
+
+### A. Network registration
+
+Create a network registration interface with these fields:
+
+- Network name.
+- Network identifier.
+- Public IP address.
+- Approved IP/CIDR ranges.
+- VPN gateway identity.
+- Network description.
+- Network category.
+- Assigned access profile.
+- Allowed operational modules.
+- Assigned user roles.
+- Required MFA level.
+- Device registration requirement.
+- Active or disabled status.
+- Registration timestamp.
+- Last verified timestamp.
+
+An SSID may be stored as descriptive information, but it must never be treated as proof of network identity.
+
+### B. Default network profiles
+
+Create four default profiles.
+
+NETWORK 1: MAIN ADMINISTRATION
+
+Purpose: Main organization administration.
+
+Capabilities:
+
+- Employee management.
+- Attendance management.
+- Leave management.
+- Onboarding.
+- HR analytics.
+- AI HR assistant.
+- Network Security Center.
+
+Only users with the required application permissions may perform these actions.
+
+NETWORK 2: HR OPERATIONS
+
+Purpose: Day-to-day HR operations.
+
+Capabilities:
+
+- Authorized employee record management.
+- Attendance monitoring.
+- Leave management and approval.
+- Onboarding.
+- HR policy assistant.
+
+No access to security configuration unless separately authorized.
+
+NETWORK 3: MONITORING
+
+Purpose: Monitoring and viewing.
+
+Capabilities:
+
+- Attendance dashboards.
+- Leave statistics.
+- Workforce analytics.
+- Operational summaries.
+
+Read-only access. No employee record modifications or approvals.
+
+NETWORK 4: UNREGISTERED NETWORK
+
+Purpose: Unauthorized network access.
+
+Behavior:
+
+- Deny protected application access.
+- Reject protected API requests.
+- Record security events.
+- Show an access restricted message.
+
+Allow only the minimum public authentication and recovery endpoints needed for a safe access flow.
+
+### C. Network administration
+
+Administrators must be able to:
+
+- Register a network.
+- Verify a network.
+- Edit network details.
+- Assign permissions.
+- Disable a network.
+- Revoke a network.
+- Create custom network profiles.
+- View access history.
+- View current active sessions.
+- Inspect rejected requests.
+
+Network registration must require existing administrator authorization, MFA and recent reauthentication.
+
+### D. Network verification
+
+Use a trusted network gateway or VPN-based architecture.
+
+The server must determine the connecting source IP from trusted infrastructure.
+
+Never trust client-submitted IP addresses.
+
+Never blindly trust X-Forwarded-For or other forwarding headers.
+
+Configure the trusted reverse proxy chain explicitly, and remove spoofable inbound forwarding headers.
+
+Network verification must happen before protected business operations.
+
+For remote access, use an approved VPN such as WireGuard or an equivalent managed VPN solution.
+
+### E. Device registration
+
+Implement device authorization using WebAuthn/passkeys where appropriate.
+
+Support:
+
+- Device registration.
+- Device approval.
+- Device revocation.
+- Device status.
+- Last active timestamp.
+- Device access history.
+
+Do not use invasive browser fingerprinting as proof of device identity.
+
+### F. Network access decision
+
+An operation is permitted only when all applicable checks pass:
+
+1. The network is authorized.
+2. The registered device requirement is satisfied.
+3. The user has an authenticated and active session.
+4. Required MFA has been completed.
+5. The user role permits the requested operation.
+6. The user is authorized to access the particular employee record or resource.
+7. The network profile permits the requested operation.
+
+Network permissions must never grant additional privileges to a user.
+
+They can only further restrict the user's existing permissions.
+
+If network verification fails, protected operations must fail closed.
+
+### G. Initial network setup
+
+Implement a secure first-time configuration process.
+
+- Use environment-based bootstrap configuration or a one-time setup credential.
+- Do not create publicly accessible default administrator credentials.
+- Force secure password setup.
+- Require MFA enrollment.
+- Require initial administrator network verification.
+- Protect network registration against unauthorized modifications.
+- Include an audited emergency recovery process.
+
+Never leave an unauthenticated network registration endpoint.
+
+---
+
+# 5. AUTHENTICATION AND AUTHORIZATION
+
+Security is a fundamental system requirement.
+
+Implement the following.
+
+### Authentication
+
+- Secure login.
+- Secure logout.
+- Password change.
+- Password recovery.
+- Argon2id password hashing.
+- MFA enrollment.
+- TOTP verification.
+- Single-use recovery codes.
+- Session management.
+- Session revocation.
+- Refresh token rotation.
+- Login history.
+- Login attempt throttling.
+
+Use Secure, HttpOnly and appropriately SameSite-configured cookies.
+
+Avoid storing long-lived authentication tokens in localStorage.
+
+Implement CSRF protection for cookie-authenticated state-changing requests.
+
+### Role-based access control
+
+SUPER ADMINISTRATOR:
+
+- Complete authorized system administration.
+- Manage user accounts.
+- Manage roles and permissions.
+- Configure network policies.
+- Manage registered devices.
+- Access authorized HR operations.
+- Review audit logs.
+- Configure organization settings.
+
+HR MANAGER:
+
+- Manage authorized employee records.
+- Manage attendance.
+- Review and approve leave.
+- Manage onboarding.
+- Access authorized analytics.
+- Manage HR policy documents.
+- Use the HR assistant.
+
+EMPLOYEE:
+
+- View own profile.
+- View own attendance.
+- Check in and check out.
+- Submit leave applications.
+- View own leave balance.
+- View own onboarding tasks.
+- Use the HR assistant according to permissions.
+
+All authorization must be enforced by the backend.
+
+Frontend route protection is not a substitute for backend authorization.
+
+---
+
+# 6. ADVANCED CYBERSECURITY REQUIREMENTS
+
+Implement security throughout the application.
+
+### Application security
+
+- Input validation.
+- SQL injection protection.
+- XSS protection.
+- CSRF protection.
+- Strict CORS.
+- Content Security Policy.
+- Secure HTTP headers.
+- API rate limiting.
+- Login throttling.
+- Brute-force protection.
+- Safe error messages.
+- Dependency vulnerability scanning.
+
+### Database security
+
+- PostgreSQL Row-Level Security.
+- Least-privilege database accounts.
+- Proper foreign-key constraints.
+- Transaction management.
+- Parameterized database operations.
+- Encrypted database backups.
+- Secure database connection configuration.
+
+The runtime application database role must not own the protected tables and must not have BYPASSRLS privileges.
+
+Use transaction-scoped user and organization context for RLS policies, and ensure pooled connections cannot retain another user's security context.
+
+### Sensitive information protection
+
+- HTTPS/TLS in production.
+- Encryption at rest.
+- Field-level encryption for highly sensitive information where appropriate.
+- Private file storage.
+- Restricted document access.
+- Short-lived signed file links.
+- File type and size validation.
+- Malware scanning before documents are made available.
+- Secret management through deployment environment variables or a dedicated secret manager.
+
+### Audit logging
+
+Create comprehensive security audit logs.
+
+Capture:
+
+- Successful logins.
+- Failed login attempts.
+- MFA events.
+- Employee record modifications.
+- Salary information access.
+- Leave approvals and rejections.
+- Attendance modifications.
+- Network registration.
+- Permission changes.
+- Device registration and revocation.
+- Unauthorized access attempts.
+- Administrative actions.
+
+Include:
+
+- User ID.
+- Action.
+- Resource.
+- Timestamp.
+- Outcome.
+- Request identifier.
+- Verified source network identity where available.
+
+Restrict modification and deletion of audit records. Use append-only permissions and integrity verification; use externally protected log storage for stronger tamper resistance.
+
+Never log plaintext passwords, access tokens, refresh tokens, MFA secrets or unnecessary sensitive personal data.
+
+---
+
+# 7. DATABASE DESIGN
+
+Design a normalized PostgreSQL schema.
+
+Create appropriate tables, relationships, indexes, unique constraints and migrations.
+
+The schema should cover:
+
+- users
+- roles
+- permissions
+- user_roles
+- role_permissions
+- employees
+- departments
+- designations
+- attendance_records
+- attendance_corrections
+- leave_types
+- leave_balances
+- leave_requests
+- leave_approvals
+- holidays
+- onboarding_templates
+- onboarding_tasks
+- employee_documents
+- hr_policy_documents
+- policy_chunks
+- ai_conversations
+- ai_messages
+- network_profiles
+- trusted_networks
+- network_permission_rules
+- registered_devices
+- authentication_sessions
+- mfa_factors
+- recovery_codes
+- audit_events
+- notifications
+- organization_settings
+
+Add appropriate timestamps and status fields.
+
+Use UUID identifiers where appropriate.
+
+Use UTC for stored timestamps and apply the configured organization timezone when presenting dates.
+
+Use pgvector for embedding storage and indexed similarity search.
+
+Implement PostgreSQL migrations using Alembic.
+
+Do not store passwords or other authentication secrets in plaintext.
+
+---
+
+# 8. USER INTERFACE AND DESIGN
+
+Create a premium enterprise SaaS dashboard.
+
+Design direction:
+
+- Dark-first futuristic enterprise interface.
+- Optional light theme.
+- Deep charcoal and navy backgrounds.
+- Restrained blue, violet and cyan accents.
+- Clean typography.
+- Subtle glass effects where appropriate.
+- Consistent spacing.
+- Professional cards and tables.
+- Smooth but restrained Motion animations.
+- Responsive desktop, tablet and mobile layouts.
+
+Avoid excessive neon effects, clutter and unnecessary animations.
+
+### Layout
+
+Use a persistent sidebar with:
+
+1. Dashboard
+2. Employee Management
+3. Attendance
+4. Leave Management
+5. Onboarding
+6. AI HR Assistant
+7. HR Analytics
+8. Network Security Center (administrator only)
+9. Notifications
+10. Settings
+11. Profile
+12. Logout
+
+Use a top navigation bar containing:
+
+- Organization name.
+- Current page.
+- Search.
+- Notifications.
+- User profile.
+- Theme selection.
+
+### Dashboard
+
+Create a role-specific dashboard.
+
+Administrators must see organization-level operational information.
+
+HR managers must see HR tasks, employee metrics and pending approvals.
+
+Employees must see personal attendance, leave balance, pending tasks and their AI assistant.
+
+Use realistic but clearly identified demonstration data for preview purposes.
+
+Do not confuse demonstration data with actual production records.
+
+---
+
+# 9. BACKEND API DESIGN
+
+Create logically organized API endpoints using FastAPI.
+
+Suggested route groups:
+
+- /api/auth
+- /api/users
+- /api/employees
+- /api/departments
+- /api/attendance
+- /api/leaves
+- /api/onboarding
+- /api/analytics
+- /api/ai
+- /api/policies
+- /api/networks
+- /api/devices
+- /api/sessions
+- /api/audit
+- /api/notifications
+- /api/settings
+
+Provide:
+
+- Consistent HTTP status codes.
+- Request validation.
+- Response schemas.
+- Pagination.
+- Filtering.
+- Sorting.
+- Standardized errors.
+- Authorization dependencies.
+- API documentation.
+
+All sensitive endpoints must enforce authorization independently of the frontend.
+
+Generate Swagger/OpenAPI documentation.
+
+---
+
+# 10. NOTIFICATIONS AND AUTOMATION
+
+Implement an in-application notification system.
+
+Notify appropriate users about:
+
+- Leave submissions.
+- Leave approvals.
+- Leave rejections.
+- Attendance corrections.
+- Pending onboarding tasks.
+- New onboarding assignments.
+- Important HR announcements.
+- Security events.
+
+Use a background job mechanism such as Redis with Celery or an equivalent where appropriate.
+
+Ensure notifications cannot disclose confidential employee information to unauthorized recipients.
+
+---
+
+# 11. TESTING AND QUALITY ASSURANCE
+
+Do not consider the project complete until the actual implementation has been tested.
+
+### Backend tests
+
+Use pytest.
+
+Test:
+
+- Authentication.
+- Password security.
+- MFA.
+- Role permissions.
+- Employee CRUD.
+- Attendance workflows.
+- Leave workflows.
+- Onboarding workflows.
+- Network restrictions.
+- Database RLS.
+- Audit logging.
+- AI retrieval permissions.
+- API error handling.
+
+### Frontend tests
+
+Use suitable component testing and Playwright for end-to-end workflows.
+
+Test:
+
+- Login and logout.
+- Dashboard navigation.
+- Employee registration.
+- Attendance check-in.
+- Leave application and approval.
+- Onboarding task completion.
+- AI assistant interactions.
+- Network registration.
+- Unauthorized access handling.
+
+### Security tests
+
+Specifically test:
+
+- Unauthorized API access.
+- IDOR vulnerabilities.
+- Privilege escalation.
+- Invalid and expired tokens.
+- Session revocation.
+- CSRF protection.
+- XSS protection.
+- SQL injection protection.
+- Spoofed forwarding headers.
+- Untrusted network access.
+- Revoked devices.
+- Cross-employee data access.
+- Cross-permission RAG data leakage.
+- Unauthorized network permission changes.
+
+Do not claim a security test passed unless it was actually executed successfully.
+
+---
+
+# 12. SOFTWARE ARCHITECTURE AND PROJECT STRUCTURE
+
+Use a maintainable modular architecture.
+
+Preferred repository structure:
+
+ai-hr-operations/
+  frontend/
+    app/
+    components/
+    features/
+    hooks/
+    lib/
+    services/
+    types/
+    public/
+
+  backend/
+    app/
+      api/
+      core/
+      models/
+      schemas/
+      services/
+      repositories/
+      middleware/
+      security/
+      ai/
+      workers/
+      utils/
+    migrations/
+    tests/
+
+  infrastructure/
+    docker/
+    deployment/
+    monitoring/
+
+  docs/
+    architecture.md
+    database-design.md
+    security-architecture.md
+    threat-model.md
+    api-documentation.md
+    deployment-guide.md
+
+  docker-compose.yml
+  .gitignore
+  README.md
+  .env.example
+
+You may improve this structure when technically necessary, but maintain clear separation between frontend, backend, AI services, security and infrastructure.
+
+---
+
+# 13. SERVER HEALTH AND MONITORING
+
+Implement operational observability.
+
+Required endpoints:
+
+- /health
+- /ready
+- /health/database
+
+Implement:
+
+- Application logs.
+- Structured JSON logging.
+- Error monitoring integration points.
+- Request IDs.
+- Database connection health.
+- Background worker health.
+- AI provider availability monitoring.
+- API latency monitoring.
+
+Do not expose sensitive infrastructure information through public health endpoints.
+
+Configure backups and document restoration procedures.
+
+---
+
+# 14. ENVIRONMENT CONFIGURATION
+
+Create a complete .env.example.
+
+Include configuration variables such as:
+
+DATABASE_URL
+GEMINI_API_KEY
+GEMINI_MODEL
+EMBEDDING_MODEL
+JWT_SECRET
+SESSION_SECRET
+CSRF_SECRET
+REDIS_URL
+ALLOWED_ORIGINS
+TRUSTED_PROXY_CONFIGURATION
+BOOTSTRAP_ADMIN_EMAIL
+INITIAL_TRUSTED_NETWORKS
+OBJECT_STORAGE_CONFIGURATION
+
+Use secure secret generation and validation.
+
+Never commit actual secret values.
+
+Never place backend secrets in frontend environment variables or client-side bundles.
+
+For Google AI Studio, use the supported server-side Secrets configuration when available. When deploying elsewhere, configure the secrets in the target hosting environment.
+
+---
+
+# 15. DEVELOPMENT EXECUTION PLAN
+
+Develop this application in the following sequence.
+
+PHASE 1: FOUNDATION
+
+- Establish the repository structure.
+- Configure the frontend.
+- Configure FastAPI.
+- Configure PostgreSQL.
+- Configure environment variables.
+- Establish database migrations.
+- Implement logging and health checks.
+
+PHASE 2: SECURITY FOUNDATION
+
+- Implement initial administrator setup.
+- Implement authentication.
+- Implement MFA.
+- Implement role-based permissions.
+- Implement database RLS.
+- Implement audit logs.
+- Implement network access control.
+- Implement device registration.
+
+Do not begin exposing sensitive HR functionality until these foundations are operational.
+
+PHASE 3: HR MODULES
+
+Implement all six HR modules with complete backend and frontend integration.
+
+PHASE 4: AI INTEGRATION
+
+- Configure Gemini.
+- Implement document ingestion.
+- Implement embeddings.
+- Implement pgvector retrieval.
+- Implement permission-aware RAG.
+- Implement the AI assistant interface.
+- Test prompt injection and data isolation.
+
+PHASE 5: NETWORK SECURITY CENTER
+
+Complete network registration, VPN gateway configuration, access profiles, device controls, security event monitoring and network policy enforcement.
+
+PHASE 6: TESTING AND HARDENING
+
+Run automated tests.
+
+Resolve application errors.
+
+Resolve API integration problems.
+
+Review authentication and authorization.
+
+Test network restrictions.
+
+Test database security.
+
+Test AI data isolation.
+
+Review deployment settings.
+
+PHASE 7: DEPLOYMENT
+
+Prepare deployment configuration for:
+
+- Vercel frontend.
+- FastAPI backend on Render or Cloud Run.
+- Managed PostgreSQL with pgvector.
+- Secure document storage.
+- Trusted network access gateway.
+
+Document all environment variables, database migrations, trusted proxy configuration, initial administrator setup and production deployment procedures.
+
+Do not represent a deployment as successful unless it has actually been completed and verified.
+
+---
+
+# 16. CRITICAL DEVELOPMENT INSTRUCTIONS
+
+Follow these rules throughout development.
+
+1. Build functional application features, not static mockups.
+2. Every button and form must perform its intended operation.
+3. Connect all pages to real backend APIs.
+4. Persist application data in PostgreSQL.
+5. Do not use hardcoded frontend arrays as the production data source.
+6. Do not simulate authentication in production code.
+7. Do not bypass backend authorization.
+8. Do not expose API keys.
+9. Do not generate fake AI responses as substitutes for Gemini integration.
+10. Do not treat Wi-Fi SSID as network authentication.
+11. Do not allow network profiles to grant privileges beyond user roles.
+12. Do not introduce insecure default administrator accounts.
+13. Do not leave critical security functionality as a TODO.
+14. Use database transactions for critical operations.
+15. Handle failures gracefully.
+16. Make all pages responsive.
+17. Maintain consistent design and reusable components.
+18. Use meaningful error messages.
+19. Create migrations for database changes.
+20. Write and execute automated tests.
+21. Never silently replace the selected technology stack.
+22. Never claim functionality has been implemented or tested when it has not.
+
+When a task is too large for a single generation cycle, maintain a development checklist and continue in phases. Preserve working code and avoid rewriting completed functionality unnecessarily.
+
+---
+
+# 17. FINAL ACCEPTANCE CRITERIA
+
+The application is considered complete only when:
+
+- All six HR modules are functional.
+- The Network Security Center is functional.
+- The three user roles are implemented.
+- Authentication and MFA work.
+- Backend authorization is enforced.
+- Database RLS is implemented and tested.
+- Network restrictions are enforced through trusted infrastructure.
+- Device registration and revocation work.
+- Audit logging works.
+- Gemini integration works through the backend.
+- RAG retrieval is permission-aware.
+- Frontend and backend communicate correctly.
+- Database migrations work.
+- Critical automated tests pass.
+- No critical buttons are placeholders.
+- Deployment instructions are complete.
+- No secrets are exposed in the source code.
+
+## FINAL INSTRUCTION
+
+Start by analyzing the complete project requirements and creating the architecture and implementation plan.
+
+Then build the actual application.
+
+Prioritize security, correctness, maintainability, functionality and user experience.
+
+I expect a complete enterprise-grade AI HR Operations Platform, not merely a demonstration dashboard.
+
+Begin development now.
